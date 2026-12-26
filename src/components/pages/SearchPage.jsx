@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
-import navlogo from "../assets/navlogo.jpg";
-import Card from "./Card";
+import navlogo from "../../assets/navlogo.jpg";
+import Card from "../ui/Card";
 
-const Movie = () => {
+const SearchPage = () => {
   const [searchParams, setsearchParams] = useSearchParams();
   const [Input, setInput] = useState(searchParams.get("q") || "");
   const [InputData, setInputData] = useState();
@@ -51,16 +51,16 @@ const Movie = () => {
 
   return (
     <div className="bg-black w-full px-6 py-1">
-      <div className="bg-black w-full px-6 py-1 sticky top-0 left-0 z-20 flex items-center justify-between border-[#2A2A2A] border-b-2">
+      <div className="bg-black w-full px-6 py-1 sticky top-0 left-0 z-20 md:flex items-center justify-between border-[#2A2A2A] border-b-2">
         <img
           src={navlogo}
           alt="logo.jpg"
-          className="size-1/6"
+          className="md:size-1/6 size-1/2"
           onClick={() => {
             navigate("/");
           }}
         />
-        <div className="w-3/10 bg-[#1A1A1A] px-4 py-2 rounded-2xl flex justify-between border-2 border-[#2A2A2A]">
+        <div className="md:w-3/10 bg-[#1A1A1A] px-4 py-2 rounded-2xl flex justify-between border-2 border-[#2A2A2A]">
           <input
             type="text"
             value={Input}
@@ -80,13 +80,13 @@ const Movie = () => {
             <Search />
           </button>
         </div>
-        <div className="flex justify-between gap-4">
+        <div className="flex text-nowrap justify-between gap-4">
           <Link to={"/popular"}>Popular</Link>
           <Link to={"/top-rated"}>Top Rated</Link>
           <Link to={"/upcoming"}>Upcoming</Link>
         </div>
       </div>
-      <div className=" grid grid-cols-6 bg-black gap-4 text-[#FFFFFF] py-2 px-4">
+      <div className=" grid md:grid-cols-6 bg-black gap-4 text-[#FFFFFF] py-2 px-4">
         {InputData?.map((elem, index) => {
           return (
             <Card
@@ -95,7 +95,9 @@ const Movie = () => {
               img={elem.backdrop_path}
               title={elem.title}
               date={elem.release_date}
-              dimention={"lg:min-h-[50vh] h-auto  w-auto"}
+              rateing={elem.vote_average}
+              id={elem.id}
+              dimention={"lg:min-h-[50vh] h-auto w-auto"}
             />
           );
         })}
@@ -104,4 +106,4 @@ const Movie = () => {
   );
 };
 
-export default Movie;
+export default SearchPage;

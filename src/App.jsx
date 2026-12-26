@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import Allmovies from "./components/Allmovies";
-import Home from "./components/Home";
+import Allmovies from "./components/pages/Allmovies";
+import Home from "./components/sections/Home";
 import { Route, Routes } from "react-router-dom";
-import Movie from "./components/Movie"
+import SearchPage from "./components/pages/SearchPage"
+import MovieTeaser from "./components/pages/MovieTeaser";
+import MovieDetail from "./components/pages/MovieDetail";
 
 const App = () => {
   const [Popular, setPopular] = useState([]);
@@ -51,7 +53,7 @@ const App = () => {
 
 
   return (
-    <div className="min-h-screen w-full bg-black text-[#FFFFFF] py-2 px-4 flex flex-col gap-2 relative">
+    <div className="min-h-screen w-full bg-black text-[#FFFFFF] flex flex-col gap-2 relative">
      
       <Routes>
         <Route path="/" element={ <Home Popular={Popular} TopRated={TopRated} Upcoming={Upcoming} Week={Week} />} />
@@ -60,7 +62,9 @@ const App = () => {
         <Route path="/top-rated" element={<Allmovies neache={"top_rated"} neacheheading={"Top Rated"} />} />          
         <Route path="/upcoming" element={<Allmovies neache={"upcoming"} neacheheading={"Up Coming"}/>} />    
 
-        <Route path="/movie" element={<Movie/>} />                
+        <Route path="/movie" element={<SearchPage/>} />        
+        <Route path="/movie-teaser/:movie_id" element={<MovieTeaser />} />
+        <Route path="/movie-details/:id"  element={<MovieDetail />}/>
       </Routes>
               
     </div>

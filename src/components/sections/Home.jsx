@@ -1,5 +1,6 @@
-import CardTray from "./CardTray";
-import Hero from "./Hero";
+import CardTray from "../sub-sec/CardTray";
+import Hero from "../sub-sec/Hero";
+import Footer from "./Footer";
 import Nav from "./Nav";
 
 const Home = ({Popular,TopRated,Upcoming,Week}) => {
@@ -10,6 +11,7 @@ const Home = ({Popular,TopRated,Upcoming,Week}) => {
       <CardTray MovieData={Popular} neache={"Popular Movies"} link={"/popular"} />
       <CardTray MovieData={TopRated} neache={"Top Rated Movies"} link={"/top-rated"} />
       <CardTray MovieData={Upcoming} neache={"Up coming"}  link={"/upcoming"} />
+      <Footer/>
     </div>
   )
 }

@@ -1,12 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState } from "react";
-import Card from "./Card";
+import Card from "../ui/Card";
+import { useNavigate } from "react-router-dom";
 
 const Allmovies = ({ neache,neacheheading }) => {
   const [Data1, setData1] = useState();
   const [Data2, setData2] = useState();
   const [Data3, setData3] = useState();
   const [Data4, setData4] = useState();
+  const nevigate = useNavigate();
   
 
   useEffect(() => {
@@ -63,8 +65,11 @@ const Allmovies = ({ neache,neacheheading }) => {
 
   return (
     <div className="min-h-screen flex flex-col  bg-black gap-4 text-[#FFFFFF] py-2 px-4">
+      <button onClick={()=>{
+        nevigate(-1)
+      }} className="self-start hover:cursor-pointer active:scale-90">← Back</button>
       <h1 className="text-2xl font-bold">{neacheheading}</h1>
-      <div className="grid grid-cols-6  bg-black gap-4 text-[#FFFFFF] py-2 px-4">
+      <div className="grid md:grid-cols-6  bg-black gap-4 text-[#FFFFFF] py-2 px-4">
         {Data1?.map((elem, index) => {
         return (
           <Card
@@ -74,7 +79,8 @@ const Allmovies = ({ neache,neacheheading }) => {
             title={elem.title}
             date={elem.release_date}
             rateing={elem.vote_average}
-            dimention={"lg:min-h-[50vh] h-auto  w-auto"}
+            id={elem.id}
+            dimention={"xl:min-h-[30vh]  lg:min-h-[50vh] h-auto w-auto"}
           />
         );
       })}
@@ -88,7 +94,8 @@ const Allmovies = ({ neache,neacheheading }) => {
             title={elem.title}
             date={elem.release_date}
             rateing={elem.vote_average}
-            dimention={"lg:min-h-[50vh] h-auto  w-auto"}
+            id={elem.id}
+            dimention={"xl:min-h-[30vh] lg:min-h-[50vh] h-auto  w-auto"}
           />
         );
       })}
@@ -102,7 +109,8 @@ const Allmovies = ({ neache,neacheheading }) => {
             title={elem.title}
             date={elem.release_date}
             rateing={elem.vote_average}
-            dimention={"lg:min-h-[50vh] h-auto  w-auto"}
+            id={elem.id}
+            dimention={"xl:min-h-[30vh] lg:min-h-[50vh] h-auto  w-auto"}
           />
         );
       })}
@@ -116,7 +124,8 @@ const Allmovies = ({ neache,neacheheading }) => {
             title={elem.title}
             date={elem.release_date}
             rateing={elem.vote_average}
-            dimention={"lg:min-h-[50vh] h-auto  w-auto"}
+            id={elem.id}
+            dimention={"xl:min-h-[30vh] lg:min-h-[50vh] h-auto w-auto"}
           />
         );
       })}
