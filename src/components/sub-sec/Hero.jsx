@@ -27,9 +27,9 @@ const Hero = (props) => {
           {props.MovieData && (  <Link to={`/movie-teaser/${props.MovieData.id}`}
           className="active:scale-95 bg-red-600 md:text-lg text-[12px] md:py-2 py-1 md:px-4 px-2 rounded-lg text-nowrap">  Watch Trailer</Link>
 )}
-          <button className="active:scale-95 border-2 border-[#2A2A2A] md:text-lg text-[12px] md:py-2 py-1 md:px-4 px-2 text-nowrap rounded-lg">
-            Add to Favorites
-          </button>
+          <Link to={`/movie-details/${props.MovieData?.id}`} className="active:scale-95 border-2 border-[#2A2A2A] md:text-lg text-[12px] md:py-2 py-1 md:px-4 px-2 text-nowrap rounded-lg">
+             View Details
+          </Link>
         </div>
       </div>
       <Link
