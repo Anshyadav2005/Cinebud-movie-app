@@ -1,4 +1,4 @@
-import notfound from "../../assets/Notfound.mp4"
+import notfound from "../../../public/assets/Notfound.mp4"
 import { Link } from "react-router-dom";
 
 

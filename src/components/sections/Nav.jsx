@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import navlogo from "../../assets/navlogo.jpg";
+import navlogo from "../../../public/assets/logo.svg";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -17,7 +17,7 @@ const Nav = () => {
 
   return (
     <div className="bg-black w-full px-6 py-1 sticky top-0 left-0 z-20 flex flex-col md:flex-row gap-2 items-center justify-between border-[#2A2A2A] border-b-2 ">
-      <img src={navlogo} alt="logo.jpg" className="size-1/6" />
+      <img src={navlogo} alt="Cinebud" className="h-10 w-auto" />
       <div className="md:w-3/10 bg-[#1A1A1A] px-4 py-2 rounded-2xl flex justify-between border-2 border-[#2A2A2A]">
         <input
           type="text"

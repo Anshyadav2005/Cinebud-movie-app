@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 const Hero = (props) => {
   const img = props.MovieData?.backdrop_path;
   const imgPath = img ? `https://image.tmdb.org/t/p/w1280${img}` : "";
-  const rating = Math.floor((props.MovieData?.vote_average / 2).toFixed(1));
+  const vote = props.MovieData?.vote_average;
+  const rating = vote ? (vote / 2).toFixed(1) : "N/A";
 
 
   return (
@@ -22,7 +23,7 @@ const Hero = (props) => {
               fill={star <= rating ? "currentColor" : "none"}
             />
           ))}
-          <span className="text-[#FFFFFF] md:text-2xl text-[10px]">{rating ? rating.toFixed(1) : "N/A"}</span>
+          <span className="text-[#FFFFFF] md:text-2xl text-[10px]">{rating}</span>
         </div>
         <div className="flex gap-4">
           {props.MovieData && (  <Link to={`/movie-teaser/${props.MovieData.id}`}

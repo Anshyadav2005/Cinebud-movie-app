@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
-import navlogo from "../../assets/navlogo.jpg";
+import navlogo from "../../../public/assets/logo.svg";
 import Card from "../ui/Card";
 
 const SearchPage = () => {
@@ -54,8 +54,8 @@ const SearchPage = () => {
       <div className="bg-black w-full px-6 py-1 sticky top-0 left-0 z-20 md:flex items-center justify-between border-[#2A2A2A] border-b-2">
         <img
           src={navlogo}
-          alt="logo.jpg"
-          className="md:size-1/6 size-1/2"
+          alt="Cinebud"
+          className="h-10 w-auto"
           onClick={() => {
             navigate("/");
           }}
