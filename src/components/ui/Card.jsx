@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Card = ({ title, date, img, rotateStyle, dimention, rateing ,id}) => {
-  const Rating = Math.round(((rateing / 2) * 10) /10);
+  const Rating =Math.floor((rateing / 2).toFixed(1));
   return (
     <Link to={`/movie-details/${id}`} 
       className={` ${dimention} shrink-0 bg-[#2A2A2A] rounded-2xl overflow-hidden p-1 items-center ${rotateStyle} `}

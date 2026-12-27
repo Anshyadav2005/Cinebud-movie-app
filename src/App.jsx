@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router-dom";
 import SearchPage from "./components/pages/SearchPage"
 import MovieTeaser from "./components/pages/MovieTeaser";
 import MovieDetail from "./components/pages/MovieDetail";
+import NotFound from "./components/pages/NotFound";
 
 const App = () => {
   const [Popular, setPopular] = useState([]);
@@ -65,6 +66,7 @@ const App = () => {
         <Route path="/movie" element={<SearchPage/>} />        
         <Route path="/movie-teaser/:movie_id" element={<MovieTeaser />} />
         <Route path="/movie-details/:id"  element={<MovieDetail />}/>
+        <Route path="*" element={<NotFound/>}/>
       </Routes>
               
     </div>

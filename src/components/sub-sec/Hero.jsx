@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 const Hero = (props) => {
   const img = props.MovieData?.backdrop_path;
   const imgPath = img ? `https://image.tmdb.org/t/p/original${img}` : "";
-  const rating = Math.floor((props.MovieData?.vote_average / 2) * 10) / 10;
+  const rating = Math.floor((props.MovieData?.vote_average / 2).toFixed(1));
+
 
   return (
     <div className="h-full w-full flex overflow-hidden font-inter rounded-2xl ">
