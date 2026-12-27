@@ -2,7 +2,7 @@
 
 A movie browsing web app built with React and the TMDB API. You can browse movies, search, read details and watch trailers.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:**https://cinebud-movie-app.vercel.app/
 
 
 ## Screenshots
