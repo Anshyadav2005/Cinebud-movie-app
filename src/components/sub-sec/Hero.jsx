@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
 const Hero = (props) => {
   const img = props.MovieData?.backdrop_path;
-  const imgPath = img ? `https://image.tmdb.org/t/p/original${img}` : "";
+  const imgPath = img ? `https://image.tmdb.org/t/p/w1280${img}` : "";
   const rating = Math.floor((props.MovieData?.vote_average / 2).toFixed(1));
 
 

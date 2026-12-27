@@ -60,7 +60,7 @@ const MovieDetails = () => {
             {movie.genres.map((g) => g.name).join(", ")}
           </p>
           <p className="flex gap-1 items-center text-yellow-400">
-            <Star size={18} fill="currentColor" /> {Math.floor((movie.vote_average / 2).toFixed(1))} / 5
+            <Star size={18} fill="currentColor" /> {(movie.vote_average / 2).toFixed(1)} / 5
           </p>
           <p className="max-w-2xl">{movie.overview}</p>
           <Link

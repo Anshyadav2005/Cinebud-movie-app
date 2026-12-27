@@ -1,16 +1,73 @@
-# React + Vite
+# Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie browsing web app built with React and the TMDB API. You can browse movies, search, read details and watch trailers.
 
-Currently, two official plugins are available:
+**Live demo:** _add your Vercel link here_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Desktop | Mobile |
+|:---:|:---:|
+| ![Desktop](src/assets/Desktop.webp) | ![Mobile](src/assets/mobile.webp) |
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Featured movie on the home page, picked at random from today's trending list
+- Popular, Top Rated and Upcoming movie lists
+- "View All" page for each list
+- Movie search
+- Movie details page with genres, runtime and rating
+- Trailer playback with YouTube
+- Custom 404 page
+
+## Tech Stack
+
+- React 19
+- Vite
+- React Router
+- Tailwind CSS 4
+- Lucide React (icons)
+- TMDB API
+- Vercel (hosting)
+
+## Run Locally
+
+1. Clone the project
+
+   ```bash
+   git clone https://github.com/Anshyadav2005/Movie-app.git
+   cd Movie-app
+   ```
+
+2. Install packages
+
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file in the root folder and add your TMDB read access token
+
+   ```
+   VITE_TMDB_TOKEN=your_token_here
+   ```
+
+4. Start the app
+
+   ```bash
+   npm run dev
+   ```
+
+## What I Learned
+
+- Fetching data from a REST API with `fetch` and `Promise.all`
+- Routing with dynamic URL parameters and search parameters
+- Building reusable React components
+
+## Author
+
+**Ansh Yadav**: [GitHub](https://github.com/Anshyadav2005)
+
+## Credits
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
